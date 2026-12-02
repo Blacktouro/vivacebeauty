@@ -11,6 +11,7 @@ import Wilza from "./components/Wilza";
 import Novidades from "./components/Novidades";
 import Natal, { natalAtivo, NatalBanner, NatalCalendario } from "./components/Natal";
 import AgendamentoWhatsApp from "./components/AgendamentoWhatsApp";
+import InstagramFlutuante from "./components/InstagramFlutuante";
 
 import GaleriaFaixas from "./components/GaleriaFaixas";
 import GoogleReviews from "./components/GoogleReviews";
@@ -282,6 +283,8 @@ function App() {
       </main>
 
       <Footer language={language} />
+
+      <InstagramFlutuante language={language} />
     </>
   );
 }

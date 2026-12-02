@@ -1,0 +1,152 @@
+/* ===== Botão flutuante do Instagram (canto inferior esquerdo) ===== */
+
+.vbi {
+  position: fixed;
+  left: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 9998; /* fica por baixo do painel do WhatsApp */
+  font-family: var(--font-body, "Poppins", sans-serif);
+}
+
+.vbi-botao {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  text-decoration: none;
+  animation: vbi-cair 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.vbi-anel {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(#feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75);
+  animation: vbi-rodar 4s linear infinite;
+}
+
+.vbi-icone {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(45deg, #f9ce34, #ee2a7b 50%, #6228d7);
+  border: 3px solid #fff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease;
+}
+
+.vbi-botao:hover .vbi-icone,
+.vbi-botao:focus-visible .vbi-icone {
+  transform: scale(1.08);
+}
+
+.vbi-balao {
+  position: absolute;
+  left: 0;
+  bottom: 76px;
+  width: min(280px, calc(100vw - 40px));
+  padding: 16px 16px 14px;
+  border-radius: 16px;
+  background: #fff;
+  color: #2c2c2c;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+  animation: vbi-balao-entrar 0.4s ease both;
+}
+
+.vbi-balao::after {
+  content: "";
+  position: absolute;
+  left: 24px;
+  bottom: -7px;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  transform: rotate(45deg);
+}
+
+.vbi-balao strong {
+  display: block;
+  font-size: 15px;
+  margin: 0 22px 4px 0;
+}
+
+.vbi-balao p {
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 0 0 12px;
+  opacity: 0.8;
+}
+
+.vbi-fechar {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  background: transparent;
+  font-size: 22px;
+  line-height: 1;
+  color: #888;
+  cursor: pointer;
+}
+
+.vbi-fechar:hover {
+  color: #2c2c2c;
+}
+
+.vbi-seguir {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  background: linear-gradient(45deg, #ee2a7b, #6228d7);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vbi-seguir:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(238, 42, 123, 0.35);
+}
+
+@keyframes vbi-cair {
+  0% { transform: translateY(-110vh); opacity: 0; }
+  60% { opacity: 1; }
+  100% { transform: translateY(0); }
+}
+
+@keyframes vbi-rodar {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes vbi-balao-entrar {
+  from { opacity: 0; transform: translateY(10px) scale(0.95); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 600px) {
+  .vbi {
+    left: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vbi-botao,
+  .vbi-anel,
+  .vbi-balao {
+    animation: none;
+  }
+}

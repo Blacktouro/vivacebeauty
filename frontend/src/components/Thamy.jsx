@@ -9,8 +9,6 @@ const content = {
     role: "Estética & Beleza",
     text1:
       "Thamy é especialista em unhas de gel e extensão, criando resultados elegantes, duradouros e totalmente personalizados para cada cliente.",
-    text2:
-      "Também atua na área de maquilhagem profissional para noivas, garantindo um look perfeito, sofisticado e à prova de emoções para um dos dias mais importantes da sua vida.",
     text3:
       "O seu foco é proporcionar uma experiência única, combinando técnica, cuidado e atenção ao detalhe para realçar a beleza natural de cada mulher.",
     contactTitle: "Marca com a Thamy",
@@ -25,8 +23,6 @@ const content = {
     role: "Beauty & Aesthetics",
     text1:
       "Thamy specialises in gel nails and extensions, creating elegant, long-lasting and fully personalised results for each client.",
-    text2:
-      "She also works in professional bridal makeup, ensuring a perfect, sophisticated and emotion-proof look for one of the most important days of her life.",
     text3:
       "Her focus is on providing a unique experience, combining technique, care and attention to detail to enhance every woman's natural beauty.",
     contactTitle: "Book with Thamy",
@@ -77,7 +73,6 @@ function Thamy({ language }) {
           <h3>{text.role}</h3>
 
           <p>{text.text1}</p>
-          <p>{text.text2}</p>
           <p>{text.text3}</p>
 
           <div className="team-contact">

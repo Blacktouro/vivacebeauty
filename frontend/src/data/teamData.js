@@ -18,7 +18,6 @@ const teamData = [
       role: "Estética & Beleza",
       texts: [
         "Thamy é especialista em unhas de gel e extensão, criando resultados elegantes, duradouros e totalmente personalizados para cada cliente.",
-        "Também atua na área de maquilhagem profissional para noivas, garantindo um look perfeito, sofisticado e à prova de emoções para um dos dias mais importantes da sua vida.",
         "O seu foco é proporcionar uma experiência única, combinando técnica, cuidado e atenção ao detalhe para realçar a beleza natural de cada mulher.",
       ],
       contactTitle: "Marca com a Thamy",
@@ -33,7 +32,6 @@ const teamData = [
       role: "Beauty & Aesthetics",
       texts: [
         "Thamy specialises in gel nails and extensions, creating elegant, long-lasting and fully personalised results for each client.",
-        "She also works in professional bridal makeup, ensuring a perfect, sophisticated and emotion-proof look for one of the most important days of her life.",
         "Her focus is on providing a unique experience, combining technique, care and attention to detail to enhance every woman's natural beauty.",
       ],
       contactTitle: "Book with Thamy",
