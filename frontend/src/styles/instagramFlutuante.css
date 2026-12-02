@@ -1,22 +1,23 @@
-/* ===== Botão flutuante do Instagram (canto inferior esquerdo) ===== */
+/* ===== Instagram: botão flutuante + pop-up ===== */
 
-.vbi {
-  position: fixed;
-  left: 20px;
-  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
-  z-index: 9998; /* fica por baixo do painel do WhatsApp */
-  font-family: var(--font-body, "Poppins", sans-serif);
-}
-
+/* Botão por cima do WhatsApp (o do WhatsApp tem 60px e está a 20px do fundo) */
 .vbi-botao {
-  position: relative;
+  position: fixed;
+  right: 22px;
+  bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  z-index: 9998;
   display: grid;
   place-items: center;
-  width: 60px;
-  height: 60px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
   text-decoration: none;
   animation: vbi-cair 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Quando o chat do WhatsApp está aberto, o botão esconde-se */
+body:has(.vbw-painel) .vbi-botao {
+  display: none;
 }
 
 .vbi-anel {
@@ -31,13 +32,13 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   color: #fff;
   background: linear-gradient(45deg, #f9ce34, #ee2a7b 50%, #6228d7);
   border: 3px solid #fff;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
   transition: transform 0.2s ease;
 }
 
@@ -46,54 +47,81 @@
   transform: scale(1.08);
 }
 
-.vbi-balao {
-  position: absolute;
-  left: 0;
-  bottom: 76px;
-  width: min(280px, calc(100vw - 40px));
-  padding: 16px 16px 14px;
-  border-radius: 16px;
+/* ---------- Pop-up ---------- */
+.vbi-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(3px);
+  animation: vbi-fade 0.3s ease both;
+}
+
+.vbi-popup {
+  position: relative;
+  width: min(380px, 100%);
+  padding: 32px 26px 22px;
+  border-radius: 22px;
+  text-align: center;
   background: #fff;
   color: #2c2c2c;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
-  animation: vbi-balao-entrar 0.4s ease both;
+  font-family: var(--font-body, "Poppins", sans-serif);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+  animation: vbi-popup-entrar 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
-.vbi-balao::after {
-  content: "";
-  position: absolute;
-  left: 24px;
-  bottom: -7px;
-  width: 14px;
-  height: 14px;
-  background: #fff;
-  transform: rotate(45deg);
+.vbi-popup-icone {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 86px;
+  height: 86px;
+  margin: 0 auto 16px;
 }
 
-.vbi-balao strong {
-  display: block;
-  font-size: 15px;
-  margin: 0 22px 4px 0;
+.vbi-icone-grande {
+  width: 76px;
+  height: 76px;
+  border-width: 4px;
 }
 
-.vbi-balao p {
-  font-size: 13px;
-  line-height: 1.45;
-  margin: 0 0 12px;
+.vbi-popup h2 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.vbi-handle {
+  margin: 4px 0 12px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #d62976;
+}
+
+.vbi-popup p {
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.vbi-popup p:not(.vbi-handle) {
+  margin: 0 0 20px;
   opacity: 0.8;
 }
 
 .vbi-fechar {
   position: absolute;
-  top: 6px;
-  right: 8px;
-  width: 28px;
-  height: 28px;
+  top: 10px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
   border: 0;
   background: transparent;
-  font-size: 22px;
+  font-size: 26px;
   line-height: 1;
-  color: #888;
+  color: #999;
   cursor: pointer;
 }
 
@@ -105,22 +133,47 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 10px 14px;
+  gap: 8px;
+  width: 100%;
+  padding: 13px 18px;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   color: #fff;
   text-decoration: none;
-  background: linear-gradient(45deg, #ee2a7b, #6228d7);
+  background: linear-gradient(45deg, #f9ce34, #ee2a7b 45%, #6228d7);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .vbi-seguir:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(238, 42, 123, 0.35);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(238, 42, 123, 0.4);
 }
 
+.vbi-depois {
+  margin-top: 10px;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  color: #888;
+  cursor: pointer;
+}
+
+.vbi-depois:hover {
+  color: #2c2c2c;
+}
+
+.vbi-fechar:focus-visible,
+.vbi-depois:focus-visible,
+.vbi-seguir:focus-visible,
+.vbi-botao:focus-visible {
+  outline: 3px solid #d62976;
+  outline-offset: 3px;
+}
+
+/* ---------- Animações ---------- */
 @keyframes vbi-cair {
   0% { transform: translateY(-110vh); opacity: 0; }
   60% { opacity: 1; }
@@ -131,22 +184,29 @@
   to { transform: rotate(360deg); }
 }
 
-@keyframes vbi-balao-entrar {
-  from { opacity: 0; transform: translateY(10px) scale(0.95); }
+@keyframes vbi-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes vbi-popup-entrar {
+  from { opacity: 0; transform: translateY(30px) scale(0.9); }
   to { opacity: 1; transform: none; }
 }
 
-@media (max-width: 600px) {
-  .vbi {
-    left: 14px;
-    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+/* Telemóvel: acompanha o WhatsApp */
+@media (max-width: 480px) {
+  .vbi-botao {
+    right: 16px;
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .vbi-botao,
   .vbi-anel,
-  .vbi-balao {
+  .vbi-fundo,
+  .vbi-popup {
     animation: none;
   }
 }
