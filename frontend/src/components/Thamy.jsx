@@ -93,7 +93,7 @@ function Thamy({ language }) {
 
         <div className="team-image">
           <TeamPhoto
-            src="/img/thamy.jpg"
+            src="/img/thamy-2026.jpg"
             alt={text.name}
             fallbackLabel={text.imageFallback}
           />

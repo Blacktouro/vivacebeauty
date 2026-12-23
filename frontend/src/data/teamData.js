@@ -8,7 +8,7 @@
 const teamData = [
   {
     id: "thamy",
-    photo: "/img/thamy.jpg",
+    photo: "/img/thamy-2026.jpg",
     accent: "#e0a96d", // cor de destaque desta pessoa (bordas, botão, etc.)
     whatsapp: "https://wa.me/351910624152",
 

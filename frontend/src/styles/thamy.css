@@ -8,3 +8,8 @@
   --accent-soft: rgba(212, 175, 55, 0.15);
   --bg: #0f0f0f;
 }
+
+/* foto vertical: mostra o rosto sem cortar o cabelo */
+.team-section.thamy .team-image img {
+  object-position: center 28%;
+}
